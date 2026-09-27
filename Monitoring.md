@@ -121,7 +121,7 @@ docker compose logs --no-log-prefix app | jq -R 'fromjson? | select(.correlation
 | Grafana | `grafana/grafana:10.0.3` | 3000 | 데이터 소스와 대시보드가 프로비저닝되어 있지 않음 |
 
 - Prometheus는 호스트에서 8080 포트로 실행 중인 앱을 수집합니다. 앱을 다른 포트로 띄웠다면 `prometheus.yml`의 대상도 바꾸십시오.
-- 스크랩 설정에 `X-Auth-*` 헤더가 들어 있지만 `/actuator/prometheus`는 공개 경로라 헤더 없이도 수집됩니다.
+- `/actuator/prometheus`는 공개 경로라 스크랩 설정에 인증 헤더가 없습니다. 이 경로를 보호하도록 바꾸면 스크랩 설정에 관리자 헤더와 게이트웨이 시크릿을 추가해야 합니다.
 - Grafana에서는 데이터 소스를 직접 추가합니다. 같은 compose 네트워크이므로 주소는 `http://prometheus:9090`입니다. compose에 관리자 계정 설정이 없으므로 이미지 기본 계정으로 로그인한 뒤 비밀번호를 바꾸십시오.
 
 운영 환경을 모니터링하려면 Prometheus를 따로 띄워 운영 앱 포트의 `/actuator/prometheus`를 수집하게 하십시오.

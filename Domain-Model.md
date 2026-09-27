@@ -269,8 +269,7 @@ stateDiagram-v2
 거부된 정산은 `UNMATCHED`가 되고 `reconciliation_dead_letter`에 남습니다.
 
 > [!NOTE]
-> - 통과 후보가 2건 이상이면 거부하므로, 규칙 점수로 후보를 고르는 경우는 현재 없습니다.
-> - `AMBIGUOUS_MATCH`는 `FailureReason`에 없는 값이라 데드레터에 `failure_reason = SYSTEM_ERROR`, `error_message = AMBIGUOUS_MATCH`로 기록됩니다.
+> 통과 후보가 2건 이상이면 거부하므로, 규칙 점수로 후보를 고르는 경우는 현재 없습니다.
 
 ### 1:1 매칭 보장
 
@@ -282,7 +281,7 @@ stateDiagram-v2
 
 ### 실패 사유 목록
 
-`FailureReason`: `AMOUNT_MISMATCH`, `TEXT_NOT_FOUND`, `TIME_WINDOW_EXCEEDED`, `CURRENCY_MISMATCH`, `DUPLICATE_MATCH`, `SYSTEM_ERROR`.
+`FailureReason`: `AMOUNT_MISMATCH`, `TEXT_NOT_FOUND`, `TIME_WINDOW_EXCEEDED`, `CURRENCY_MISMATCH`, `DUPLICATE_MATCH`, `AMBIGUOUS_MATCH`, `SYSTEM_ERROR`.
 데드레터를 수동으로 해소하는 방법은 [데드레터 처리](Dead-Letters)를 보십시오.
 
 ## 주요 테이블 관계

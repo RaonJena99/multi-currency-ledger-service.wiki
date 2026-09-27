@@ -115,7 +115,7 @@ curl -s -X POST "${AUTH[@]}" "$BASE/api/v1/admin/outbox/dead-letters/requeue-all
 - 재발행은 `dead_letter`, `processed`, `retry_count`, `next_attempt_at`, `locked_at`을 처음 상태로 되돌립니다. 다음 릴레이 주기(5초 안)에 다시 발행됩니다.
 - 한 건 재발행의 응답은 본문 없는 200입니다.
 - 데드레터가 아닌 이벤트를 지정하면 422 `DOMAIN_RULE_VIOLATION`입니다.
-- 없는 ID를 지정하면 전용 처리가 없어 500 `INTERNAL_SERVER_ERROR`가 나옵니다.
+- 없는 ID를 지정하면 404 `OUTBOX_EVENT_NOT_FOUND`입니다.
 
 재발행 후 목록을 다시 조회해 `totalCount`가 줄었는지 확인합니다.
 
@@ -227,10 +227,11 @@ WHERE id = <데드레터 ID>;
 | `AMOUNT_MISMATCH` | 금액 차이가 허용 오차를 넘음 |
 | `CURRENCY_MISMATCH` | 통화 또는 자산 유형이 다름 |
 | `DUPLICATE_MATCH` | 최적 후보가 이미 다른 정산과 매칭되어 있음 |
-| `SYSTEM_ERROR` | 위로 분류되지 않은 사유. 규칙을 모두 통과한 후보가 둘 이상이면 `error_message = AMBIGUOUS_MATCH`로 여기에 들어갑니다 |
+| `AMBIGUOUS_MATCH` | 규칙을 모두 통과한 후보가 둘 이상이라 어느 거래와 매칭할지 정할 수 없음. 오매칭을 막으려고 수동 대사로 넘깁니다 |
+| `SYSTEM_ERROR` | 위로 분류되지 않은 사유 |
 | `TEXT_NOT_FOUND` | 열거형에는 있지만 현재 규칙이 만들지 않습니다 |
 
-후보가 여럿이면 **마지막으로 평가한 후보**의 실패 사유가 남습니다. 사유가 가장 가까웠던 후보를 뜻하지는 않습니다.
+통과한 후보가 없는데 후보가 여럿이었다면 **마지막으로 평가한 후보**의 실패 사유가 남습니다. 사유가 가장 가까웠던 후보를 뜻하지는 않습니다.
 
 ### 확인
 

@@ -287,8 +287,8 @@ POST /api/v1/admin/outbox/dead-letters/requeue-all?limit=1000
 | 상태 | code | 상황 |
 | :--- | :--- | :--- |
 | 403 | `FORBIDDEN` | 관리자가 아님 |
+| 404 | `OUTBOX_EVENT_NOT_FOUND` | 존재하지 않는 `eventId` |
 | 422 | `DOMAIN_RULE_VIOLATION` | 데드레터 상태가 아닌 이벤트 |
-| 500 | `INTERNAL_SERVER_ERROR` | 존재하지 않는 `eventId` (전용 404 처리가 없습니다) |
 
 ---
 
@@ -363,6 +363,7 @@ Redis는 헬스 검사에서 빠져 있습니다. Redis가 장애여도 `/actuat
 | 403 | `FORBIDDEN` | `AccessDeniedException`, 접근 거부 핸들러 | 관리자 API를 일반 사용자가 호출, 남의 계좌 접근 |
 | 404 | `NOT_FOUND` | Spring MVC 404 예외 | 허용된 경로 패턴 안에서 처리할 핸들러가 없음 |
 | 404 | `ACCOUNT_NOT_FOUND` | `AccountNotFoundException` | 계좌가 없음 |
+| 404 | `OUTBOX_EVENT_NOT_FOUND` | `OutboxEventNotFoundException` | 재발행할 아웃박스 이벤트가 없음 |
 | 405 | `METHOD_NOT_ALLOWED` | Spring MVC 405 예외 | 지원하지 않는 HTTP 메서드 |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Spring MVC 415 예외 | `Content-Type`이 JSON이 아님 |
 | 409 | `CONCURRENCY_CONFLICT` | `OptimisticLockingFailureException` | 동시 수정 충돌이 3번 시도해도 계속됨 |

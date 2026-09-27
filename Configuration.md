@@ -205,7 +205,7 @@ Redis는 보조 의존성입니다. 모든 호출에 폴백이 있어 헬스 검
 | 값 | 위치 |
 | :--- | :--- |
 | 청크 크기 1,000건 | `ReconciliationJobConfig` |
-| 매칭 실패 허용 50,000건, 통신 장애 허용 100건 (넘으면 배치 실패) | `ReconciliationJobConfig` |
+| 건너뛴 건수 한도 50,000건. 매칭 실패와 PG 통신 장애(`RestClientException`, `CallNotPermittedException`)를 합산하며, 넘으면 배치가 실패합니다 | `ReconciliationJobConfig` |
 | 하루 최대 후보 50,000건 | `InternalTransactionQueryDao` |
 
 ## 보안
