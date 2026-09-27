@@ -1,44 +1,74 @@
-법정화폐·암호화폐를 함께 다루는 복식부기 원장 서비스의 위키입니다.
-서비스 소개와 빠른 시작은 [README](https://github.com/RaonJena99/multi-currency-ledger-service#readme)에 있고, 위키에는 API 사용법, 운영 절차, 설계 배경, 설정과 개발 규칙을 정리합니다.
+<div align="center">
 
-## 문서 목록
+<h2>Multi-Currency Ledger Service</h2>
 
-### API
+법정화폐·암호화폐를 함께 다루는 복식부기 원장 서비스
 
-| 페이지 | 내용 |
+[![Release](https://img.shields.io/github/v/release/RaonJena99/multi-currency-ledger-service?label=release)](https://github.com/RaonJena99/multi-currency-ledger-service/releases)
+[![CI](https://github.com/RaonJena99/multi-currency-ledger-service/actions/workflows/ci.yml/badge.svg)](https://github.com/RaonJena99/multi-currency-ledger-service/actions/workflows/ci.yml)
+
+[README](https://github.com/RaonJena99/multi-currency-ledger-service#readme) · [릴리스](https://github.com/RaonJena99/multi-currency-ledger-service/releases) · [컨테이너 이미지](https://github.com/RaonJena99/multi-currency-ledger-service/pkgs/container/multi-currency-ledger-service) · [보안 정책](https://github.com/RaonJena99/multi-currency-ledger-service/security/policy)
+
+</div>
+
+## 어디서부터 볼까요
+
+| 하고 싶은 일 | 먼저 볼 문서 |
 | :--- | :--- |
-| [API 레퍼런스](API-Reference) | 인증 헤더, 엔드포인트별 요청·응답, 에러 코드 |
+| API를 호출하고 싶다 | [API 레퍼런스](API-레퍼런스) |
+| 서버에 설치하거나 버전을 올린다 | [배포](배포) → [설정](설정) |
+| 장애가 났다 | [문제 해결](문제-해결) → [데드레터 처리](데드레터-처리) |
+| 지표와 로그를 보고 싶다 | [모니터링](모니터링) |
+| 구조와 설계 이유를 알고 싶다 | [아키텍처](아키텍처) → [설계 결정 기록](설계-결정-기록) |
+| 코드를 고치고 싶다 | [개발 가이드](개발-가이드) |
 
-### 운영
+## 문서 지도
 
-| 페이지 | 내용 |
-| :--- | :--- |
-| [배포](Deployment) | 서버 설치, 버전 업그레이드, 롤백, 기동 확인 |
-| [데드레터 처리](Dead-Letters) | 아웃박스·원장·대사 데드레터 확인과 재처리 |
-| [모니터링](Monitoring) | Prometheus 지표, 로그, 헬스체크 |
-| [문제 해결](Troubleshooting) | 증상별 원인과 조치 |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### 설계
+**🔌 API**
 
-| 페이지 | 내용 |
-| :--- | :--- |
-| [아키텍처](Architecture) | 모듈 구성과 핵심 흐름 |
-| [도메인 모델](Domain-Model) | Money, 월차 원장, 분개, 대사 |
-| [설계 결정 기록](Design-Decisions) | 주요 설계를 고른 이유와 트레이드오프 |
+- [API 레퍼런스](API-레퍼런스)<br>인증 헤더, 엔드포인트, 오류 코드
 
-### 설정·개발
+**🧭 설계**
 
-| 페이지 | 내용 |
-| :--- | :--- |
-| [설정](Configuration) | 설정 키와 환경 변수 전체 목록 |
-| [개발 가이드](Development-Guide) | 로컬 환경, 테스트, 커밋·PR·릴리스 규칙 |
+- [아키텍처](아키텍처)<br>모듈 구성과 요청 처리 흐름
+- [도메인 모델](도메인-모델)<br>Money, 월차 원장, 분개, 대사 규칙
+- [설계 결정 기록](설계-결정-기록)<br>주요 결정의 배경과 트레이드오프
 
-## 함께 보기
+</td>
+<td width="50%" valign="top">
 
-- [코드 읽기 가이드](https://github.com/RaonJena99/multi-currency-ledger-service/blob/main/docs/CODE_READING_GUIDE.md): 코드를 어떤 순서로 읽을지 안내합니다.
-- [릴리스](https://github.com/RaonJena99/multi-currency-ledger-service/releases)와 [CHANGELOG](https://github.com/RaonJena99/multi-currency-ledger-service/blob/main/CHANGELOG.md)
-- [컨테이너 이미지](https://github.com/RaonJena99/multi-currency-ledger-service/pkgs/container/multi-currency-ledger-service)
-- [보안 정책](https://github.com/RaonJena99/multi-currency-ledger-service/security/policy)
+**🛠️ 운영**
 
-> [!NOTE]
-> 위키는 코드와 따로 관리되므로 내용이 코드보다 늦게 반영될 수 있습니다. 둘이 다르면 코드가 기준입니다.
+- [배포](배포)<br>설치, 업그레이드, 롤백
+- [데드레터 처리](데드레터-처리)<br>격리된 건 확인과 재처리
+- [모니터링](모니터링)<br>지표, 헬스 체크, 로그
+- [문제 해결](문제-해결)<br>증상별 원인과 조치
+
+**⚙️ 설정·개발**
+
+- [설정](설정)<br>설정 키와 환경 변수 전체
+- [개발 가이드](개발-가이드)<br>로컬 환경, 테스트, PR·릴리스 규칙
+
+</td>
+</tr>
+</table>
+
+## 한눈에 보는 흐름
+
+잔고는 요청 안에서 바로 바뀌고, 분개는 Kafka를 거쳐 비동기로 기록됩니다.
+
+```mermaid
+flowchart LR
+    req["매수·매도 요청"] --> bal["잔고 갱신<br/>+ 아웃박스 저장"]
+    bal --> kafka[["Kafka"]]
+    kafka --> ledger["복식부기 분개 기록"]
+    price["외부 시세"] --> bal
+    price --> pf["포트폴리오 평가"]
+    batch["월간 대사 배치"] -->|"수수료 보정"| kafka
+```
+
+자세한 흐름은 [아키텍처](아키텍처)에 있습니다. 코드를 어떤 순서로 읽을지는 [코드 읽기 가이드](https://github.com/RaonJena99/multi-currency-ledger-service/blob/main/docs/CODE_READING_GUIDE.md)를 보십시오.
